@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JARVIS">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css"><title>J.A.R.V.I.S.</title>
+</head>
+<body>
+<main class="shell">
+  <header><div class="eyebrow">PERSONAL ASSISTANT</div><h1>J.A.R.V.I.S.</h1><div class="status"><span class="pulse"></span><span id="status">SYSTEM ONLINE · READY</span></div></header>
+  <nav class="tabs"><button class="tab active" data-tab="assistant">ASSISTANT</button><button class="tab" data-tab="projects">PROJECTS</button><button class="tab" data-tab="money">MONEY</button></nav>
+  <section id="assistant" class="panel active">
+    <section class="orb-wrap"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="orb"><span>J</span></div></section>
+    <section class="chat" id="chat" aria-live="polite"><div class="message assistant">Good evening. JARVIS initialized. I can help plan business projects, brainstorm ideas, and review the numbers you enter in your Money dashboard.</div></section>
+    <section class="controls">
+      <textarea id="prompt" rows="2" placeholder="Ask JARVIS about a business idea, project, plan, or anything..." aria-label="Message"></textarea>
+      <div class="actions"><button id="mic" class="secondary" type="button">VOICE</button><button id="send" type="button">SEND ↗</button></div>
+      <div class="settings"><label for="key">Gemini API key</label><input id="key" type="password" placeholder="Paste your own API key (kept for this tab only)" autocomplete="off"><small>AI replies need your own Google AI Studio API key. Never share it. This starter sends prompts directly to Google Gemini.</small><label class="toggle"><input id="speak" type="checkbox" checked> Speak replies aloud</label></div>
+    </section>
+  </section>
+  <section id="projects" class="panel">
+    <h2>Business projects</h2><p class="muted">Keep ideas, goals, next steps and progress in one place.</p>
+    <div class="card"><label for="projectName">Project name</label><input id="projectName" placeholder="Example: Sneaker resale business"><label for="projectGoal">Goal</label><textarea id="projectGoal" rows="2" placeholder="What are you trying to achieve?"></textarea><label for="projectNext">Next step</label><input id="projectNext" placeholder="Example: Research suppliers"><button id="addProject">ADD PROJECT</button></div>
+    <div id="projectList" class="records"></div>
+  </section>
+  <section id="money" class="panel">
+    <h2>Money dashboard</h2><p class="muted">A manual tracker. JARVIS only knows the amounts you enter here.</p>
+    <div class="stats"><div class="stat"><small>STARTING BALANCE</small><strong id="startingDisplay">$0.00</strong></div><div class="stat"><small>INCOME</small><strong id="incomeDisplay">$0.00</strong></div><div class="stat"><small>EXPENSES</small><strong id="expenseDisplay">$0.00</strong></div><div class="stat highlight"><small>ESTIMATED BALANCE</small><strong id="balanceDisplay">$0.00</strong></div></div>
+    <div class="card"><label for="starting">Starting amount you currently have ($)</label><input id="starting" type="number" min="0" step="0.01" placeholder="0.00"><button id="saveStarting">SAVE STARTING AMOUNT</button></div>
+    <div class="card"><h3>Add a transaction</h3><label for="transactionType">Type</label><select id="transactionType"><option value="income">Money earned / received</option><option value="expense">Money spent</option></select><label for="amount">Amount ($)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00"><label for="description">What was it for?</label><input id="description" placeholder="Example: mowing lawns / supplies"><button id="addTransaction">ADD TRANSACTION</button></div>
+    <h3>Recent transactions</h3><div id="transactionList" class="records"></div>
+    <p class="notice">This is not connected to your bank and does not verify your real balance. It is a personal estimate based on entries you add. Data stays in this browser on this device and may be lost if you clear website data. Don't enter bank passwords, card numbers, or other sensitive account details.</p>
+  </section>
+  <footer>JARVIS WEB EDITION · PERSONAL USE</footer>
+</main><script src="app.js"></script>
+</body></html>
